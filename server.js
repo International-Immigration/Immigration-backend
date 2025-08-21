@@ -9,6 +9,10 @@ require('dotenv').config(); // Load environment variables
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+
+
 const cors = require("cors");
 
 // Allow only your frontend
