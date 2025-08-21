@@ -12,9 +12,25 @@ const PORT = process.env.PORT || 3000;
 const cors = require("cors");
 
 // Allow only your frontend
-app.use(cors({
-  origin: "*"
-}));
+const allowedOrigins = [
+  "https://internationalimmigratn.com",    // client’s actual frontend
+  "https://www.internationalimmigratn.com"        // optional admin panel if separate
+];
+
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      // allow requests with no origin (like mobile apps or curl)
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
 
 
 // ✅ Middleware
