@@ -52,13 +52,14 @@ app.get("/", (req, res) => {
 //send-contactUsForm
 //german page form
 app.post('/send-contactUsForm', async (req, res) => {
-  const { service, username, email, message } = req.body;
+  const { service, username, email, message, phoneNum } = req.body;
 
   const output = `
     <h3>Contact Us Page Enquiry!</h3>
     <p><strong>Service Choosen:</strong> ${service || 'Not specified'}</p>
     <p><strong>Name:</strong> ${username}</p>
     <p><strong>Email:</strong> ${email}</p>
+    <p><strong>Phone Number:</strong> ${phoneNum}</p>
     <p><strong>Message:</strong> ${message || 'None'}</p>
   `;
 
